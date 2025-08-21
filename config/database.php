@@ -6,13 +6,13 @@
 
 // Database settings
 define('DB_HOST', 'localhost');
-define('DB_PORT', '3307');
+define('DB_PORT', '3306');
 define('DB_NAME', 'casino_db');
 define('DB_USER', 'root');
 define('DB_PASS', '');
 
 // Site settings
-define('SITE_URL', 'http://localhost/casino-website');
+define('SITE_URL', 'http://localhost/Techno');
 define('SITE_NAME', 'Crypto Casino');
 define('SITE_DESCRIPTION', 'Professional online casino with crypto payments');
 

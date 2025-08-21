@@ -1,4 +1,1 @@
-Casino website installed on: 2024-11-23 19:30:00
-Installation completed successfully.
-Database: casino_db
-Admin user: admin / admin123 
+2025-08-21 10:02:23

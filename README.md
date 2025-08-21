@@ -61,7 +61,7 @@ A professional online casino platform with crypto payments, multiple games, and 
 ## 📁 Project Structure
 
 ```
-casino-website/
+Techno/
 ├── admin/              # Admin panel
 ├── assets/             # CSS, JS, Images
 ├── games/              # Game implementations

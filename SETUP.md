@@ -4,8 +4,8 @@
 
 ### 1. **Copy to XAMPP**
 ```bash
-# Copy the entire casino-website folder to XAMPP htdocs
-cp -r casino-website C:\xampp\htdocs\
+# Copy the entire Techno folder to XAMPP htdocs
+cp -r Techno C:\xampp\htdocs\
 ```
 
 ### 2. **Start XAMPP Services**
@@ -15,12 +15,12 @@ cp -r casino-website C:\xampp\htdocs\
 
 ### 3. **Quick Installation**
 ```
-http://localhost/casino-website/quick-setup.php
+http://localhost/Techno/quick-setup.php
 ```
 
 ### 4. **Access Your Casino**
-- **Website**: http://localhost/casino-website/
-- **Admin Panel**: http://localhost/casino-website/admin/
+- **Website**: http://localhost/Techno/
+- **Admin Panel**: http://localhost/Techno/admin/
 - **Admin Login**: admin / admin123
 
 ## ⚙️ Manual Setup (Advanced)
@@ -44,7 +44,7 @@ define('DB_PASS', '');
 
 ### 3. **Run Setup**
 ```
-http://localhost/casino-website/setup.php
+http://localhost/Techno/setup.php
 ```
 
 ## 🔧 Configuration Options
@@ -206,7 +206,7 @@ define('SITE_URL', 'https://your-domain.com');
 ### **2. Upload Files**
 ```bash
 # Upload to server
-scp -r casino-website/ user@your-server:/var/www/html/
+scp -r Techno/ user@your-server:/var/www/html/
 ```
 
 ### **3. Configure Production**
@@ -220,9 +220,9 @@ define('PROD_DB_PASS', 'your-db-password');
 
 ### **4. Set Permissions**
 ```bash
-chmod 755 casino-website/
-chmod 644 casino-website/config/
-chmod 644 casino-website/uploads/
+chmod 755 Techno/
+chmod 644 Techno/config/
+chmod 644 Techno/uploads/
 ```
 
 ### **5. SSL Certificate**
@@ -283,8 +283,8 @@ net start mysql
 **2. Permission Denied**
 ```bash
 # Set proper permissions
-chmod 755 casino-website/
-chmod 644 casino-website/config/
+chmod 755 Techno/
+chmod 644 Techno/config/
 ```
 
 **3. Games Not Loading**

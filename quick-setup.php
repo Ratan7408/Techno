@@ -25,7 +25,7 @@ try {
     
     // Site settings
     $site_name = 'Crypto Casino';
-    $site_url = 'http://localhost/casino-website';
+    $site_url = 'http://localhost/Techno';
     
     // Test database connection
     $dsn = "mysql:host={$db_host};port={$db_port};charset=utf8mb4";
@@ -62,8 +62,8 @@ try {
     file_put_contents('config/installed.txt', date('Y-m-d H:i:s'));
     
     echo "✅ Casino website installed successfully!\n";
-    echo "🌐 Website: http://localhost/casino-website/\n";
-    echo "👤 Admin Panel: http://localhost/casino-website/admin/\n";
+    echo "🌐 Website: http://localhost/Techno/\n";
+    echo "👤 Admin Panel: http://localhost/Techno/admin/\n";
     echo "🔑 Admin Login: admin / admin123\n";
     echo "⚠️  Please change admin password after first login!\n";
     echo "🗑️  Delete this file (quick-setup.php) for security\n";

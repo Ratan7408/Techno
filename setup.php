@@ -28,7 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $admin_password = $_POST['admin_password'] ?? '';
     
     $site_name = $_POST['site_name'] ?? 'Crypto Casino';
-    $site_url = $_POST['site_url'] ?? 'http://localhost/casino-website';
+    $site_url = $_POST['site_url'] ?? 'http://localhost/Techno';
     
     // Validate input
     if (empty($admin_username) || empty($admin_email) || empty($admin_password)) {
@@ -366,7 +366,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <input type="url" 
                                class="form-control" 
                                name="site_url" 
-                               value="<?php echo htmlspecialchars($_POST['site_url'] ?? 'http://localhost/casino-website'); ?>"
+                               value="<?php echo htmlspecialchars($_POST['site_url'] ?? 'http://localhost/Techno'); ?>"
                                required>
                     </div>
                 </div>

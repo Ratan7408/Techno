@@ -73,7 +73,7 @@ $path = parse_url($request_uri, PHP_URL_PATH);
 $path = trim($path, '/');
 
 // Remove base path if needed
-$base_path = 'casino-website';
+$base_path = 'Techno';
 if (strpos($path, $base_path) === 0) {
     $path = substr($path, strlen($base_path));
 }

@@ -65,7 +65,7 @@ CREATE TABLE `games` (
   `type` enum('crash','dice','roulette','slots','blackjack','poker','plinko','mines','tower') NOT NULL,
   `description` text DEFAULT NULL,
   `min_bet` decimal(10,8) DEFAULT 0.00000001,
-  `max_bet` decimal(10,8) DEFAULT 1000.00000000,
+  `max_bet` decimal(12,8) DEFAULT 1000.00000000,
   `house_edge` decimal(5,4) DEFAULT 0.0100,
   `status` enum('active','inactive','maintenance') DEFAULT 'active',
   `created_at` timestamp DEFAULT CURRENT_TIMESTAMP,

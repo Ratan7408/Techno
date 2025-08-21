@@ -58,7 +58,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 215, 0, 0.3);
             border-radius: 20px;
-            padding: 3rem;
+            padding: 2.5rem;
             width: 100%;
             max-width: 400px;
             box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
@@ -85,8 +85,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             border: 1px solid rgba(255, 255, 255, 0.2);
             color: #fff;
             padding: 0.75rem 1rem;
-            border-radius: 10px;
+            border-radius: 0 10px 10px 0;
+            border-left: none;
             margin-bottom: 1rem;
+            height: 50px;
+            line-height: 1.5;
         }
         
         .form-control:focus {
@@ -94,10 +97,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             border-color: #ffd700;
             color: #fff;
             box-shadow: 0 0 0 0.2rem rgba(255, 215, 0, 0.25);
+            border-left: none;
         }
         
         .form-control::placeholder {
             color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .input-group {
+            margin-bottom: 1rem;
+        }
+        
+        .input-group .form-control:first-child {
+            border-radius: 10px 0 0 10px;
+            border-left: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .input-group .form-control:last-child {
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .input-group .form-control:only-child {
+            border-radius: 10px;
         }
         
         .btn-login {
@@ -110,6 +131,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             width: 100%;
             margin-bottom: 1rem;
             transition: all 0.3s ease;
+            height: 50px;
+            line-height: 1.5;
         }
         
         .btn-login:hover {
@@ -155,6 +178,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             background: rgba(255, 255, 255, 0.1);
             border: 1px solid rgba(255, 255, 255, 0.2);
             color: #ffd700;
+            border-radius: 10px 0 0 10px;
+            padding: 0.75rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 50px;
+            height: 50px;
+            line-height: 1.5;
+        }
+        
+        .input-group-text:last-child {
+            border-radius: 0 10px 10px 0;
+            border-left: none;
         }
         
         .password-toggle {
@@ -191,38 +227,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <?php endif; ?>
             
             <form method="POST" action="">
-                <div class="mb-3">
-                    <div class="input-group">
-                        <span class="input-group-text">
-                            <i class="fas fa-user"></i>
-                        </span>
-                        <input type="text" 
-                               class="form-control" 
-                               name="username" 
-                               placeholder="Username or Email"
-                               value="<?php echo htmlspecialchars($_POST['username'] ?? ''); ?>"
-                               required>
-                    </div>
+                <div class="input-group">
+                    <span class="input-group-text">
+                        <i class="fas fa-user"></i>
+                    </span>
+                    <input type="text" 
+                           class="form-control" 
+                           name="username" 
+                           placeholder="Username or Email"
+                           value="<?php echo htmlspecialchars($_POST['username'] ?? ''); ?>"
+                           required>
                 </div>
                 
-                <div class="mb-3">
-                    <div class="input-group">
-                        <span class="input-group-text">
-                            <i class="fas fa-lock"></i>
-                        </span>
-                        <input type="password" 
-                               class="form-control" 
-                               name="password" 
-                               id="password"
-                               placeholder="Password"
-                               required>
-                        <span class="input-group-text password-toggle" onclick="togglePassword()">
-                            <i class="fas fa-eye" id="password-icon"></i>
-                        </span>
-                    </div>
+                <div class="input-group">
+                    <span class="input-group-text">
+                        <i class="fas fa-lock"></i>
+                    </span>
+                    <input type="password" 
+                           class="form-control" 
+                           name="password" 
+                           id="password"
+                           placeholder="Password"
+                           required>
+                    <span class="input-group-text password-toggle" onclick="togglePassword()">
+                        <i class="fas fa-eye" id="password-icon"></i>
+                    </span>
                 </div>
                 
-                <div class="mb-3 form-check">
+                <div class="form-check mb-3">
                     <input type="checkbox" class="form-check-input" id="remember" name="remember">
                     <label class="form-check-label" for="remember" style="color: #ccc;">
                         Remember me

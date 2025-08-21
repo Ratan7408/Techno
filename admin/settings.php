@@ -69,160 +69,7 @@ while ($row = $stmt->fetch()) {
     <title>Settings - Admin Panel</title>
     <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <style>
-        body {
-            background: #f8f9fa;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        
-        .admin-sidebar {
-            background: #343a40;
-            min-height: 100vh;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 250px;
-            z-index: 1000;
-        }
-        
-        .admin-content {
-            margin-left: 250px;
-            padding: 2rem;
-        }
-        
-        .sidebar-header {
-            background: #212529;
-            padding: 1.5rem;
-            text-align: center;
-            border-bottom: 1px solid #495057;
-        }
-        
-        .sidebar-header h4 {
-            color: #ffd700;
-            margin: 0;
-        }
-        
-        .sidebar-nav {
-            padding: 1rem 0;
-        }
-        
-        .nav-link {
-            color: #adb5bd;
-            padding: 0.75rem 1.5rem;
-            border: none;
-            background: none;
-            width: 100%;
-            text-align: left;
-            transition: all 0.3s ease;
-            text-decoration: none;
-        }
-        
-        .nav-link:hover {
-            color: #fff;
-            background: rgba(255, 215, 0, 0.1);
-        }
-        
-        .nav-link.active {
-            color: #ffd700;
-            background: rgba(255, 215, 0, 0.2);
-            border-left: 3px solid #ffd700;
-        }
-        
-        .nav-link i {
-            width: 20px;
-            margin-right: 0.5rem;
-        }
-        
-        .page-header {
-            background: #fff;
-            border-radius: 10px;
-            padding: 2rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        }
-        
-        .page-title {
-            color: #333;
-            font-size: 2rem;
-            font-weight: bold;
-            margin-bottom: 0.5rem;
-        }
-        
-        .settings-card {
-            background: #fff;
-            border-radius: 10px;
-            padding: 2rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        }
-        
-        .settings-section {
-            margin-bottom: 2rem;
-        }
-        
-        .settings-section h5 {
-            color: #333;
-            font-weight: bold;
-            margin-bottom: 1rem;
-            padding-bottom: 0.5rem;
-            border-bottom: 2px solid #ffd700;
-        }
-        
-        .form-label {
-            font-weight: 600;
-            color: #495057;
-        }
-        
-        .form-control {
-            border-radius: 8px;
-            border: 1px solid #dee2e6;
-            padding: 0.75rem;
-        }
-        
-        .form-control:focus {
-            border-color: #ffd700;
-            box-shadow: 0 0 0 0.2rem rgba(255, 215, 0, 0.25);
-        }
-        
-        .form-check-input:checked {
-            background-color: #ffd700;
-            border-color: #ffd700;
-        }
-        
-        .btn-primary {
-            background: linear-gradient(45deg, #ffd700, #ffed4e);
-            border: none;
-            color: #000;
-            font-weight: bold;
-            padding: 0.75rem 2rem;
-            border-radius: 8px;
-            transition: all 0.3s ease;
-        }
-        
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
-            color: #000;
-        }
-        
-        .alert {
-            border-radius: 10px;
-            border: none;
-        }
-        
-        .card {
-            border: none;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        }
-        
-        .card-header {
-            background: linear-gradient(45deg, #ffd700, #ffed4e);
-            color: #000;
-            font-weight: bold;
-            border-radius: 10px 10px 0 0 !important;
-        }
-    </style>
+    <link rel="stylesheet" href="admin.css">
 </head>
 <body>
     <!-- Sidebar -->
@@ -261,9 +108,13 @@ while ($row = $stmt->fetch()) {
             <a href="chat.php" class="nav-link">
                 <i class="fas fa-comments"></i>Live Chat
             </a>
-            <hr class="text-muted">
-            <a href="logout.php" class="nav-link">
-                <i class="fas fa-sign-out-alt"></i>Logout
+        </div>
+        
+        <!-- Logout Section -->
+        <div class="logout-section">
+            <a href="logout.php" class="logout-link">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
             </a>
         </div>
     </div>

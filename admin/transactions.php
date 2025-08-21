@@ -94,7 +94,7 @@ $count_sql = "
 ";
 $stmt = $pdo->prepare($count_sql);
 $stmt->execute($params);
-$total_transactions = $stmt->fetchColumn();
+$total_transactions = $stmt->fetchColumn() ?? 0;
 $total_pages = ceil($total_transactions / $per_page);
 
 // Get transactions
@@ -112,11 +112,11 @@ $transactions = $stmt->fetchAll();
 
 // Get statistics
 $stats = [];
-$stats['total'] = $pdo->query("SELECT COUNT(*) FROM transactions")->fetchColumn();
-$stats['completed'] = $pdo->query("SELECT COUNT(*) FROM transactions WHERE status = 'completed'")->fetchColumn();
-$stats['pending'] = $pdo->query("SELECT COUNT(*) FROM transactions WHERE status = 'pending'")->fetchColumn();
-$stats['failed'] = $pdo->query("SELECT COUNT(*) FROM transactions WHERE status = 'failed'")->fetchColumn();
-$stats['total_amount'] = $pdo->query("SELECT SUM(amount) FROM transactions WHERE status = 'completed'")->fetchColumn() ?? 0;
+$stats['total'] = $pdo->query("SELECT COUNT(*) FROM transactions")->fetchColumn() ?? 0;
+$stats['completed'] = $pdo->query("SELECT COUNT(*) FROM transactions WHERE status = 'completed'")->fetchColumn() ?? 0;
+$stats['pending'] = $pdo->query("SELECT COUNT(*) FROM transactions WHERE status = 'pending'")->fetchColumn() ?? 0;
+$stats['failed'] = $pdo->query("SELECT COUNT(*) FROM transactions WHERE status = 'failed'")->fetchColumn() ?? 0;
+$stats['total_amount'] = $pdo->query("SELECT SUM(amount) FROM transactions WHERE status = 'completed'")->fetchColumn() ?? 0 ?? 0;
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -126,258 +126,9 @@ $stats['total_amount'] = $pdo->query("SELECT SUM(amount) FROM transactions WHERE
     <title>Transactions Management - Admin Panel</title>
     <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <style>
-        body {
-            background: #f8f9fa;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        
-        .admin-sidebar {
-            background: #343a40;
-            min-height: 100vh;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 250px;
-            z-index: 1000;
-        }
-        
-        .admin-content {
-            margin-left: 250px;
-            padding: 2rem;
-        }
-        
-        .sidebar-header {
-            background: #212529;
-            padding: 1.5rem;
-            text-align: center;
-            border-bottom: 1px solid #495057;
-        }
-        
-        .sidebar-header h4 {
-            color: #ffd700;
-            margin: 0;
-        }
-        
-        .sidebar-nav {
-            padding: 1rem 0;
-        }
-        
-        .nav-link {
-            color: #adb5bd;
-            padding: 0.75rem 1.5rem;
-            border: none;
-            background: none;
-            width: 100%;
-            text-align: left;
-            transition: all 0.3s ease;
-            text-decoration: none;
-        }
-        
-        .nav-link:hover {
-            color: #fff;
-            background: rgba(255, 215, 0, 0.1);
-        }
-        
-        .nav-link.active {
-            color: #ffd700;
-            background: rgba(255, 215, 0, 0.2);
-            border-left: 3px solid #ffd700;
-        }
-        
-        .nav-link i {
-            width: 20px;
-            margin-right: 0.5rem;
-        }
-        
-        .page-header {
-            background: #fff;
-            border-radius: 10px;
-            padding: 2rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        }
-        
-        .page-title {
-            color: #333;
-            font-size: 2rem;
-            font-weight: bold;
-            margin-bottom: 0.5rem;
-        }
-        
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1rem;
-            margin-bottom: 2rem;
-        }
-        
-        .stat-card {
-            background: #fff;
-            border-radius: 10px;
-            padding: 1.5rem;
-            text-align: center;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s ease;
-        }
-        
-        .stat-card:hover {
-            transform: translateY(-5px);
-        }
-        
-        .stat-icon {
-            font-size: 2rem;
-            margin-bottom: 1rem;
-        }
-        
-        .stat-value {
-            font-size: 2rem;
-            font-weight: bold;
-            margin-bottom: 0.5rem;
-        }
-        
-        .stat-label {
-            color: #6c757d;
-            font-size: 0.9rem;
-        }
-        
-        .filters-card {
-            background: #fff;
-            border-radius: 10px;
-            padding: 1.5rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        }
-        
-        .transactions-table {
-            background: #fff;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        }
-        
-        .table {
-            margin: 0;
-        }
-        
-        .table th {
-            background: #f8f9fa;
-            border: none;
-            padding: 1rem;
-            font-weight: 600;
-            color: #495057;
-        }
-        
-        .table td {
-            border: none;
-            padding: 1rem;
-            vertical-align: middle;
-        }
-        
-        .table tbody tr:hover {
-            background: #f8f9fa;
-        }
-        
-        .status-badge {
-            padding: 0.25rem 0.75rem;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: bold;
-        }
-        
-        .status-completed {
-            background: #d4edda;
-            color: #155724;
-        }
-        
-        .status-pending {
-            background: #fff3cd;
-            color: #856404;
-        }
-        
-        .status-failed {
-            background: #f8d7da;
-            color: #721c24;
-        }
-        
-        .type-badge {
-            padding: 0.25rem 0.5rem;
-            border-radius: 10px;
-            font-size: 0.8rem;
-            font-weight: bold;
-        }
-        
-        .type-deposit {
-            background: #d1ecf1;
-            color: #0c5460;
-        }
-        
-        .type-withdrawal {
-            background: #d4edda;
-            color: #155724;
-        }
-        
-        .type-bet {
-            background: #fff3cd;
-            color: #856404;
-        }
-        
-        .type-win {
-            background: #d1ecf1;
-            color: #0c5460;
-        }
-        
-        .amount-positive {
-            color: #28a745;
-            font-weight: bold;
-        }
-        
-        .amount-negative {
-            color: #dc3545;
-            font-weight: bold;
-        }
-        
-        .btn-sm {
-            padding: 0.25rem 0.5rem;
-            font-size: 0.8rem;
-        }
-        
-        .d-flex.gap-1 {
-            gap: 0.25rem !important;
-        }
-        
-        .d-inline {
-            display: inline !important;
-        }
-        
-        .pagination {
-            justify-content: center;
-            margin-top: 2rem;
-        }
-        
-        .page-link {
-            color: #ffd700;
-            border-color: #dee2e6;
-        }
-        
-        .page-link:hover {
-            color: #000;
-            background: #ffd700;
-            border-color: #ffd700;
-        }
-        
-        .page-item.active .page-link {
-            background: #ffd700;
-            border-color: #ffd700;
-            color: #000;
-        }
-        
-        .alert {
-            border-radius: 10px;
-            border: none;
-        }
-    </style>
-</head>
+    <link rel="stylesheet" href="admin.css">
+    
+        </head>
 <body>
     <!-- Sidebar -->
     <div class="admin-sidebar">
@@ -415,9 +166,13 @@ $stats['total_amount'] = $pdo->query("SELECT SUM(amount) FROM transactions WHERE
             <a href="chat.php" class="nav-link">
                 <i class="fas fa-comments"></i>Live Chat
             </a>
-            <hr class="text-muted">
-            <a href="logout.php" class="nav-link">
-                <i class="fas fa-sign-out-alt"></i>Logout
+        </div>
+        
+        <!-- Logout Section -->
+        <div class="logout-section">
+            <a href="logout.php" class="logout-link">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
             </a>
         </div>
     </div>
@@ -470,14 +225,14 @@ $stats['total_amount'] = $pdo->query("SELECT SUM(amount) FROM transactions WHERE
                 <div class="stat-icon text-danger">
                     <i class="fas fa-times-circle"></i>
                 </div>
-                <div class="stat-value"><?php echo number_format($stats['failed']); ?></div>
+                <div class="stat-value"><?php echo number_format($stats['failed'] ?? 0); ?></div>
                 <div class="stat-label">Failed</div>
             </div>
             <div class="stat-card">
                 <div class="stat-icon text-info">
                     <i class="fas fa-coins"></i>
                 </div>
-                <div class="stat-value"><?php echo number_format($stats['total_amount'], 8); ?></div>
+                <div class="stat-value"><?php echo number_format($stats['total_amount'] ?? 0, 8); ?></div>
                 <div class="stat-label">Total Amount (BTC)</div>
             </div>
         </div>
@@ -568,7 +323,7 @@ $stats['total_amount'] = $pdo->query("SELECT SUM(amount) FROM transactions WHERE
                                 <td>
                                     <span class="<?php echo in_array($transaction['type'], ['deposit', 'win', 'bonus']) ? 'amount-positive' : 'amount-negative'; ?>">
                                         <?php echo ($transaction['type'] === 'deposit' || $transaction['type'] === 'win' || $transaction['type'] === 'bonus' ? '+' : '-'); ?>
-                                        <?php echo number_format($transaction['amount'], 8); ?> BTC
+                                        <?php echo number_format($transaction['amount'] ?? 0, 8); ?> BTC
                                     </span>
                                 </td>
                                 <td>

@@ -71,7 +71,7 @@ $where_clause = $where_conditions ? 'WHERE ' . implode(' AND ', $where_condition
 $count_sql = "SELECT COUNT(*) FROM users u $where_clause";
 $stmt = $pdo->prepare($count_sql);
 $stmt->execute($params);
-$total_users = $stmt->fetchColumn();
+$total_users = $stmt->fetchColumn() ?? 0;
 $total_pages = ceil($total_users / $per_page);
 
 // Get users with KYC info
@@ -92,10 +92,10 @@ $users = $stmt->fetchAll();
 
 // Get statistics
 $stats = [];
-$stats['total'] = $pdo->query("SELECT COUNT(*) FROM users")->fetchColumn();
-$stats['pending'] = $pdo->query("SELECT COUNT(*) FROM users WHERE kyc_status = 'pending'")->fetchColumn();
-$stats['approved'] = $pdo->query("SELECT COUNT(*) FROM users WHERE kyc_status = 'approved'")->fetchColumn();
-$stats['rejected'] = $pdo->query("SELECT COUNT(*) FROM users WHERE kyc_status = 'rejected'")->fetchColumn();
+$stats['total'] = $pdo->query("SELECT COUNT(*) FROM users")->fetchColumn() ?? 0;
+$stats['pending'] = $pdo->query("SELECT COUNT(*) FROM users WHERE kyc_status = 'pending'")->fetchColumn() ?? 0;
+$stats['approved'] = $pdo->query("SELECT COUNT(*) FROM users WHERE kyc_status = 'approved'")->fetchColumn() ?? 0;
+$stats['rejected'] = $pdo->query("SELECT COUNT(*) FROM users WHERE kyc_status = 'rejected'")->fetchColumn() ?? 0;
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -105,221 +105,9 @@ $stats['rejected'] = $pdo->query("SELECT COUNT(*) FROM users WHERE kyc_status = 
     <title>KYC Verification - Admin Panel</title>
     <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <style>
-        body {
-            background: #f8f9fa;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        
-        .admin-sidebar {
-            background: #343a40;
-            min-height: 100vh;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 250px;
-            z-index: 1000;
-        }
-        
-        .admin-content {
-            margin-left: 250px;
-            padding: 2rem;
-        }
-        
-        .sidebar-header {
-            background: #212529;
-            padding: 1.5rem;
-            text-align: center;
-            border-bottom: 1px solid #495057;
-        }
-        
-        .sidebar-header h4 {
-            color: #ffd700;
-            margin: 0;
-        }
-        
-        .sidebar-nav {
-            padding: 1rem 0;
-        }
-        
-        .nav-link {
-            color: #adb5bd;
-            padding: 0.75rem 1.5rem;
-            border: none;
-            background: none;
-            width: 100%;
-            text-align: left;
-            transition: all 0.3s ease;
-            text-decoration: none;
-        }
-        
-        .nav-link:hover {
-            color: #fff;
-            background: rgba(255, 215, 0, 0.1);
-        }
-        
-        .nav-link.active {
-            color: #ffd700;
-            background: rgba(255, 215, 0, 0.2);
-            border-left: 3px solid #ffd700;
-        }
-        
-        .nav-link i {
-            width: 20px;
-            margin-right: 0.5rem;
-        }
-        
-        .page-header {
-            background: #fff;
-            border-radius: 10px;
-            padding: 2rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        }
-        
-        .page-title {
-            color: #333;
-            font-size: 2rem;
-            font-weight: bold;
-            margin-bottom: 0.5rem;
-        }
-        
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1rem;
-            margin-bottom: 2rem;
-        }
-        
-        .stat-card {
-            background: #fff;
-            border-radius: 10px;
-            padding: 1.5rem;
-            text-align: center;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s ease;
-        }
-        
-        .stat-card:hover {
-            transform: translateY(-5px);
-        }
-        
-        .stat-icon {
-            font-size: 2rem;
-            margin-bottom: 1rem;
-        }
-        
-        .stat-value {
-            font-size: 2rem;
-            font-weight: bold;
-            margin-bottom: 0.5rem;
-        }
-        
-        .stat-label {
-            color: #6c757d;
-            font-size: 0.9rem;
-        }
-        
-        .filters-card {
-            background: #fff;
-            border-radius: 10px;
-            padding: 1.5rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        }
-        
-        .kyc-table {
-            background: #fff;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        }
-        
-        .table {
-            margin: 0;
-        }
-        
-        .table th {
-            background: #f8f9fa;
-            border: none;
-            padding: 1rem;
-            font-weight: 600;
-            color: #495057;
-        }
-        
-        .table td {
-            border: none;
-            padding: 1rem;
-            vertical-align: middle;
-        }
-        
-        .table tbody tr:hover {
-            background: #f8f9fa;
-        }
-        
-        .status-badge {
-            padding: 0.25rem 0.75rem;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: bold;
-        }
-        
-        .status-pending {
-            background: #fff3cd;
-            color: #856404;
-        }
-        
-        .status-approved {
-            background: #d4edda;
-            color: #155724;
-        }
-        
-        .status-rejected {
-            background: #f8d7da;
-            color: #721c24;
-        }
-        
-        .btn-sm {
-            padding: 0.25rem 0.5rem;
-            font-size: 0.8rem;
-        }
-        
-        .d-flex.gap-1 {
-            gap: 0.25rem !important;
-        }
-        
-        .d-inline {
-            display: inline !important;
-        }
-        
-        .pagination {
-            justify-content: center;
-            margin-top: 2rem;
-        }
-        
-        .page-link {
-            color: #ffd700;
-            border-color: #dee2e6;
-        }
-        
-        .page-link:hover {
-            color: #000;
-            background: #ffd700;
-            border-color: #ffd700;
-        }
-        
-        .page-item.active .page-link {
-            background: #ffd700;
-            border-color: #ffd700;
-            color: #000;
-        }
-        
-        .alert {
-            border-radius: 10px;
-            border: none;
-        }
-    </style>
-</head>
+    <link rel="stylesheet" href="admin.css">
+    
+        </head>
 <body>
     <!-- Sidebar -->
     <div class="admin-sidebar">
@@ -357,9 +145,13 @@ $stats['rejected'] = $pdo->query("SELECT COUNT(*) FROM users WHERE kyc_status = 
             <a href="chat.php" class="nav-link">
                 <i class="fas fa-comments"></i>Live Chat
             </a>
-            <hr class="text-muted">
-            <a href="logout.php" class="nav-link">
-                <i class="fas fa-sign-out-alt"></i>Logout
+        </div>
+        
+        <!-- Logout Section -->
+        <div class="logout-section">
+            <a href="logout.php" class="logout-link">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
             </a>
         </div>
     </div>
@@ -422,7 +214,7 @@ $stats['rejected'] = $pdo->query("SELECT COUNT(*) FROM users WHERE kyc_status = 
             <form method="GET" class="row g-3">
                 <div class="col-md-8">
                     <label class="form-label">Search</label>
-                    <input type="text" class="form-control" name="search" value="<?php echo htmlspecialchars($search); ?>" placeholder="Username, email, first name, last name...">
+                    <input type="text" class="form-control" name="search" value="<?php echo htmlspecialchars($search ?? 0); ?>" placeholder="Username, email, first name, last name...">
                 </div>
                 <div class="col-md-3">
                     <label class="form-label">KYC Status</label>
@@ -500,8 +292,8 @@ $stats['rejected'] = $pdo->query("SELECT COUNT(*) FROM users WHERE kyc_status = 
                                 </td>
                                 <td>
                                     <div class="text-muted">
-                                        <small><?php echo number_format($user['total_transactions']); ?> transactions</small><br>
-                                        <small><?php echo number_format($user['total_deposits'], 8); ?> BTC deposited</small>
+                                        <small><?php echo number_format($user['total_transactions'] ?? 0); ?> transactions</small><br>
+                                        <small><?php echo number_format($user['total_deposits'] ?? 0, 8); ?> BTC deposited</small>
                                     </div>
                                 </td>
                                 <td>

@@ -44,22 +44,22 @@ function safeQuery($pdo, $query, $default = 0) {
 }
 
 // Total users
-$stats['total_users'] = safeQuery($pdo, "SELECT COUNT(*) as total FROM users");
+$stats['total_users'] = safeQuery($pdo, "SELECT COUNT(*) as total FROM users") ?? 0;
 
 // Active users today
-$stats['active_users_today'] = safeQuery($pdo, "SELECT COUNT(*) as total FROM users WHERE DATE(last_login) = CURDATE()");
+$stats['active_users_today'] = safeQuery($pdo, "SELECT COUNT(*) as total FROM users WHERE DATE(last_login) = CURDATE()") ?? 0;
 
 // Total deposits
-$stats['total_deposits'] = tableExists($pdo, 'deposits') ? safeQuery($pdo, "SELECT SUM(amount) as total FROM deposits WHERE status = 'completed'") : 0;
+$stats['total_deposits'] = tableExists($pdo, 'deposits') ? (safeQuery($pdo, "SELECT SUM(amount) as total FROM deposits WHERE status = 'completed'") ?? 0) : 0;
 
 // Total withdrawals
-$stats['total_withdrawals'] = tableExists($pdo, 'withdrawals') ? safeQuery($pdo, "SELECT SUM(amount) as total FROM withdrawals WHERE status = 'completed'") : 0;
+$stats['total_withdrawals'] = tableExists($pdo, 'withdrawals') ? (safeQuery($pdo, "SELECT SUM(amount) as total FROM withdrawals WHERE status = 'completed'") ?? 0) : 0;
 
 // Total wagered
-$stats['total_wagered'] = tableExists($pdo, 'bets') ? safeQuery($pdo, "SELECT SUM(bet_amount) as total FROM bets") : 0;
+$stats['total_wagered'] = tableExists($pdo, 'bets') ? (safeQuery($pdo, "SELECT SUM(bet_amount) as total FROM bets") ?? 0) : 0;
 
 // Total won
-$stats['total_won'] = tableExists($pdo, 'bets') ? safeQuery($pdo, "SELECT SUM(win_amount) as total FROM bets WHERE result = 'win'") : 0;
+$stats['total_won'] = tableExists($pdo, 'bets') ? (safeQuery($pdo, "SELECT SUM(win_amount) as total FROM bets WHERE result = 'win'") ?? 0) : 0;
 
 // Recent transactions
 $recent_transactions = [];
@@ -105,122 +105,6 @@ if (tableExists($pdo, 'bets') && tableExists($pdo, 'games')) {
     <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="admin.css">
-        
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-        }
-        
-        .stat-card {
-            background: #fff;
-            border-radius: 10px;
-            padding: 1.5rem;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-            border-left: 4px solid #ffd700;
-        }
-        
-        .stat-card h3 {
-            color: #343a40;
-            margin-bottom: 0.5rem;
-            font-size: 2rem;
-        }
-        
-        .stat-card p {
-            color: #6c757d;
-            margin: 0;
-            font-weight: 500;
-        }
-        
-        .stat-card i {
-            font-size: 2.5rem;
-            color: #ffd700;
-            float: right;
-            margin-top: -0.5rem;
-        }
-        
-        .content-section {
-            background: #fff;
-            border-radius: 10px;
-            padding: 1.5rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        }
-        
-        .content-section h4 {
-            color: #343a40;
-            margin-bottom: 1rem;
-            border-bottom: 2px solid #ffd700;
-            padding-bottom: 0.5rem;
-        }
-        
-        .table {
-            margin-bottom: 0;
-        }
-        
-        .table th {
-            border-top: none;
-            background: #f8f9fa;
-            color: #495057;
-            font-weight: 600;
-        }
-        
-        .badge-success {
-            background: #28a745;
-        }
-        
-        .badge-warning {
-            background: #ffc107;
-            color: #212529;
-        }
-        
-        .badge-danger {
-            background: #dc3545;
-        }
-        
-        .badge-info {
-            background: #17a2b8;
-        }
-        
-        .admin-header {
-            background: #fff;
-            padding: 1rem 2rem;
-            border-bottom: 1px solid #dee2e6;
-            margin-bottom: 2rem;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        }
-        
-        .admin-header h1 {
-            color: #343a40;
-            margin: 0;
-        }
-        
-        .admin-header p {
-            color: #6c757d;
-            margin: 0;
-        }
-        
-        @media (max-width: 768px) {
-            .admin-sidebar {
-                transform: translateX(-100%);
-                transition: transform 0.3s ease;
-            }
-            
-            .admin-sidebar.show {
-                transform: translateX(0);
-            }
-            
-            .admin-content {
-                margin-left: 0;
-            }
-            
-            .stats-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
 </head>
 <body>
     <!-- Admin Sidebar -->
@@ -245,7 +129,7 @@ if (tableExists($pdo, 'bets') && tableExists($pdo, 'games')) {
                 <a href="users.php" class="nav-link">
                     <i class="fas fa-users"></i>
                     <span>Users</span>
-                    <span class="nav-badge"><?php echo number_format($stats['total_users']); ?></span>
+                    <span class="nav-badge"><?php echo number_format($stats['total_users'] ?? 0); ?></span>
                 </a>
                 <a href="games.php" class="nav-link">
                     <i class="fas fa-gamepad"></i>
@@ -328,7 +212,7 @@ if (tableExists($pdo, 'bets') && tableExists($pdo, 'games')) {
                 <div class="stat-icon">
                     <i class="fas fa-users"></i>
                 </div>
-                <div class="stat-value"><?php echo number_format($stats['total_users']); ?></div>
+                <div class="stat-value"><?php echo number_format($stats['total_users'] ?? 0); ?></div>
                 <div class="stat-label">Total Users</div>
             </div>
             
@@ -336,7 +220,7 @@ if (tableExists($pdo, 'bets') && tableExists($pdo, 'games')) {
                 <div class="stat-icon">
                     <i class="fas fa-user-check"></i>
                 </div>
-                <div class="stat-value"><?php echo number_format($stats['active_users_today']); ?></div>
+                <div class="stat-value"><?php echo number_format($stats['active_users_today'] ?? 0); ?></div>
                 <div class="stat-label">Active Today</div>
             </div>
             
@@ -344,7 +228,7 @@ if (tableExists($pdo, 'bets') && tableExists($pdo, 'games')) {
                 <div class="stat-icon">
                     <i class="fas fa-arrow-down"></i>
                 </div>
-                <div class="stat-value"><?php echo number_format($stats['total_deposits'], 8); ?></div>
+                <div class="stat-value"><?php echo number_format($stats['total_deposits'] ?? 0, 8); ?></div>
                 <div class="stat-label">Total Deposits (BTC)</div>
             </div>
             
@@ -352,7 +236,7 @@ if (tableExists($pdo, 'bets') && tableExists($pdo, 'games')) {
                 <div class="stat-icon">
                     <i class="fas fa-arrow-up"></i>
                 </div>
-                <div class="stat-value"><?php echo number_format($stats['total_withdrawals'], 8); ?></div>
+                <div class="stat-value"><?php echo number_format($stats['total_withdrawals'] ?? 0, 8); ?></div>
                 <div class="stat-label">Total Withdrawals (BTC)</div>
             </div>
             
@@ -360,7 +244,7 @@ if (tableExists($pdo, 'bets') && tableExists($pdo, 'games')) {
                 <div class="stat-icon">
                     <i class="fas fa-coins"></i>
                 </div>
-                <div class="stat-value"><?php echo number_format($stats['total_wagered'], 8); ?></div>
+                <div class="stat-value"><?php echo number_format($stats['total_wagered'] ?? 0, 8); ?></div>
                 <div class="stat-label">Total Wagered (BTC)</div>
             </div>
             
@@ -368,7 +252,7 @@ if (tableExists($pdo, 'bets') && tableExists($pdo, 'games')) {
                 <div class="stat-icon">
                     <i class="fas fa-trophy"></i>
                 </div>
-                <div class="stat-value"><?php echo number_format($stats['total_won'], 8); ?></div>
+                <div class="stat-value"><?php echo number_format($stats['total_won'] ?? 0, 8); ?></div>
                 <div class="stat-label">Total Won (BTC)</div>
             </div>
         </div>
@@ -398,7 +282,7 @@ if (tableExists($pdo, 'bets') && tableExists($pdo, 'games')) {
                                             <?php echo ucfirst($tx['type']); ?>
                                         </span>
                                     </td>
-                                    <td><?php echo number_format($tx['amount'], 8); ?> BTC</td>
+                                    <td><?php echo number_format($tx['amount'] ?? 0, 8); ?> BTC</td>
                                     <td>
                                         <span class="badge badge-<?php echo getStatusBadgeClass($tx['status']); ?>">
                                             <?php echo ucfirst($tx['status']); ?>
@@ -432,11 +316,11 @@ if (tableExists($pdo, 'bets') && tableExists($pdo, 'games')) {
                                 <tr>
                                     <td><?php echo htmlspecialchars($bet['username']); ?></td>
                                     <td><?php echo htmlspecialchars($bet['game_name']); ?></td>
-                                    <td><?php echo number_format($bet['bet_amount'], 8); ?> BTC</td>
+                                    <td><?php echo number_format($bet['bet_amount'] ?? 0, 8); ?> BTC</td>
                                     <td>
                                         <?php if ($bet['result'] === 'win'): ?>
                                             <span class="badge badge-success">
-                                                Win (<?php echo number_format($bet['multiplier'], 2); ?>x)
+                                                Win (<?php echo number_format($bet['multiplier'] ?? 0, 2); ?>x)
                                             </span>
                                         <?php elseif ($bet['result'] === 'loss'): ?>
                                             <span class="badge badge-danger">Loss</span>

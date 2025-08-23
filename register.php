@@ -53,166 +53,427 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register - Crypto Casino</title>
+    <title>Join CryptoLux Casino - Premium Gaming Experience</title>
     <link rel="stylesheet" href="assets/css/bootstrap.min.css">
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
         .register-container {
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 50%, #16213e 100%);
-            padding: 2rem 0;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 30%, #16213e 70%, #0f0f0f 100%);
+            padding: 2rem 1rem;
+            position: relative;
         }
-        
-        .register-card {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 215, 0, 0.3);
-            border-radius: 20px;
-            padding: 3rem;
+
+        /* Animated Background Particles */
+        .register-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
             width: 100%;
-            max-width: 500px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(255, 215, 0, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 215, 0, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 40% 60%, rgba(255, 215, 0, 0.05) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-20px) rotate(1deg); }
+            66% { transform: translateY(10px) rotate(-1deg); }
+        }
+
+        .register-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.08));
+            backdrop-filter: blur(20px);
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            border-radius: 24px;
+            padding: 3rem 2.5rem;
+            width: 100%;
+            max-width: 550px;
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.5),
+                0 0 0 1px rgba(255, 215, 0, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            position: relative;
+            animation: slideInUp 0.8s ease-out;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .register-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #ffd700, #ffed4e, #ffd700, #ffb347);
+            border-radius: 26px;
+            z-index: -1;
+            animation: gradientShift 3s ease-in-out infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
         }
         
         .register-header {
             text-align: center;
-            margin-bottom: 2rem;
+            margin-bottom: 2.5rem;
+            position: relative;
         }
         
-        .register-header i {
-            font-size: 3rem;
+        .casino-logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 8px 25px rgba(255, 215, 0, 0.3); }
+            50% { transform: scale(1.05); box-shadow: 0 12px 35px rgba(255, 215, 0, 0.5); }
+            100% { transform: scale(1); box-shadow: 0 8px 25px rgba(255, 215, 0, 0.3); }
+        }
+        
+        .casino-logo i {
+            font-size: 2.5rem;
+            color: #000;
+            font-weight: 900;
+        }
+        
+        .register-header h1 {
+            color: #fff;
+            font-family: 'Orbitron', monospace;
+            font-weight: 900;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 10px rgba(255, 215, 0, 0.3);
+        }
+
+        .register-header .subtitle {
             color: #ffd700;
+            font-size: 0.95rem;
+            font-weight: 500;
             margin-bottom: 1rem;
         }
-        
-        .register-header h2 {
-            color: #fff;
-            font-weight: bold;
+
+        .security-badges {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .security-badge {
+            background: rgba(40, 167, 69, 0.2);
+            border: 1px solid rgba(40, 167, 69, 0.3);
+            color: #51cf66;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
         }
         
         .form-control {
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid rgba(255, 255, 255, 0.1);
             color: #fff;
-            padding: 0.75rem 1rem;
-            border-radius: 10px;
-            margin-bottom: 1rem;
+            padding: 1rem 1.2rem;
+            border-radius: 12px;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
         }
         
         .form-control:focus {
-            background: rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.12);
             border-color: #ffd700;
             color: #fff;
-            box-shadow: 0 0 0 0.2rem rgba(255, 215, 0, 0.25);
+            box-shadow: 0 0 0 0.2rem rgba(255, 215, 0, 0.25), 0 8px 25px rgba(255, 215, 0, 0.15);
+            transform: translateY(-2px);
         }
         
         .form-control::placeholder {
-            color: rgba(255, 255, 255, 0.6);
+            color: rgba(255, 255, 255, 0.5);
+            font-weight: 400;
         }
         
         .btn-register {
-            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 50%, #ffc107 100%);
             border: none;
             color: #000;
-            font-weight: bold;
-            padding: 0.75rem 2rem;
-            border-radius: 10px;
+            font-weight: 700;
+            padding: 1rem 2rem;
+            border-radius: 12px;
             width: 100%;
-            margin-bottom: 1rem;
-            transition: all 0.3s ease;
+            margin: 1.5rem 0 1rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.3);
+        }
+
+        .btn-register::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-register:hover::before {
+            left: 100%;
         }
         
         .btn-register:hover {
-            background: linear-gradient(45deg, #ffed4e, #ffd700);
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+            background: linear-gradient(135deg, #ffed4e 0%, #ffd700 50%, #ffb347 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(255, 215, 0, 0.4);
+        }
+
+        .btn-register:active {
+            transform: translateY(-1px);
         }
         
         .register-links {
             text-align: center;
-            margin-top: 1.5rem;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
         }
         
         .register-links a {
             color: #ffd700;
             text-decoration: none;
-            transition: color 0.3s ease;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            position: relative;
+        }
+
+        .register-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 50%;
+            background-color: #ffd700;
+            transition: all 0.3s ease;
         }
         
         .register-links a:hover {
             color: #ffed4e;
+            transform: translateY(-1px);
+        }
+
+        .register-links a:hover::after {
+            width: 100%;
+            left: 0;
         }
         
         .alert {
-            border-radius: 10px;
-            margin-bottom: 1rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            padding: 1rem 1.2rem;
+            font-weight: 500;
+            border: none;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
         
         .alert-danger {
-            background: rgba(220, 53, 69, 0.2);
-            border: 1px solid rgba(220, 53, 69, 0.3);
+            background: linear-gradient(135deg, rgba(220, 53, 69, 0.15), rgba(220, 53, 69, 0.1));
+            border-left: 4px solid #dc3545;
             color: #ff6b6b;
+            box-shadow: 0 8px 25px rgba(220, 53, 69, 0.2);
         }
         
         .alert-success {
-            background: rgba(40, 167, 69, 0.2);
-            border: 1px solid rgba(40, 167, 69, 0.3);
+            background: linear-gradient(135deg, rgba(40, 167, 69, 0.15), rgba(40, 167, 69, 0.1));
+            border-left: 4px solid #28a745;
             color: #51cf66;
+            box-shadow: 0 8px 25px rgba(40, 167, 69, 0.2);
         }
         
         .input-group-text {
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid rgba(255, 255, 255, 0.1);
             color: #ffd700;
+            border-radius: 12px 0 0 12px;
+            padding: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .input-group .form-control {
+            border-left: none;
+            border-radius: 0 12px 12px 0;
+        }
+
+        .input-group:focus-within .input-group-text {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: #ffd700;
+            color: #ffed4e;
         }
         
         .password-toggle {
             cursor: pointer;
-            transition: color 0.3s ease;
+            transition: all 0.3s ease;
+            border-radius: 0 12px 12px 0;
         }
         
         .password-toggle:hover {
             color: #ffed4e;
+            background: rgba(255, 255, 255, 0.12);
         }
         
+        .form-check-input {
+            width: 1.2rem;
+            height: 1.2rem;
+            margin-top: 0.1rem;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 0.25rem;
+        }
+
         .form-check-input:checked {
             background-color: #ffd700;
             border-color: #ffd700;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e");
         }
         
         .form-check-label {
             color: #ccc;
+            font-weight: 400;
+            margin-left: 0.5rem;
+        }
+
+        .form-check-label a {
+            color: #ffd700;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .form-check-label a:hover {
+            color: #ffed4e;
         }
         
         .strength-meter {
-            height: 5px;
+            height: 6px;
             border-radius: 3px;
-            margin-top: 0.5rem;
-            transition: all 0.3s ease;
+            margin-top: 0.8rem;
+            transition: all 0.4s ease;
+            background: rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .strength-meter::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            border-radius: 3px;
+            transition: all 0.4s ease;
         }
         
-        .strength-weak {
-            background: #dc3545;
+        .strength-weak::after {
+            background: linear-gradient(90deg, #dc3545, #ff6b6b);
             width: 25%;
         }
         
-        .strength-medium {
-            background: #ffc107;
+        .strength-medium::after {
+            background: linear-gradient(90deg, #ffc107, #ffeb3b);
             width: 50%;
         }
         
-        .strength-strong {
-            background: #28a745;
+        .strength-strong::after {
+            background: linear-gradient(90deg, #28a745, #4caf50);
             width: 75%;
         }
         
-        .strength-very-strong {
-            background: #20c997;
+        .strength-very-strong::after {
+            background: linear-gradient(90deg, #20c997, #00e676);
             width: 100%;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 576px) {
+            .register-card {
+                padding: 2rem 1.5rem;
+                margin: 1rem;
+            }
+
+            .casino-logo {
+                width: 60px;
+                height: 60px;
+            }
+
+            .casino-logo i {
+                font-size: 2rem;
+            }
+
+            .register-header h1 {
+                font-size: 1.5rem;
+            }
+
+            .security-badges {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.5rem;
+            }
         }
     </style>
 </head>
@@ -220,9 +481,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <div class="register-container">
         <div class="register-card">
             <div class="register-header">
-                <i class="fas fa-user-plus"></i>
-                <h2>Create Account</h2>
-                <p style="color: #ccc;">Join our casino community</p>
+                <div class="casino-logo">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <h1>CRYPTOLUX</h1>
+                <div class="subtitle">Premium Crypto Gaming Experience</div>
+                <div class="security-badges">
+                    <div class="security-badge">
+                        <i class="fas fa-shield-alt"></i>
+                        SSL Secured
+                    </div>
+                    <div class="security-badge">
+                        <i class="fas fa-lock"></i>
+                        256-bit Encryption
+                    </div>
+                    <div class="security-badge">
+                        <i class="fas fa-certificate"></i>
+                        Licensed
+                    </div>
+                </div>
             </div>
             
             <?php if ($error): ?>
@@ -362,9 +639,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     </label>
                 </div>
                 
-                <button type="submit" class="btn btn-register">
-                    <i class="fas fa-user-plus me-2"></i>
-                    Create Account
+                <button type="submit" class="btn btn-register" id="registerBtn">
+                    <i class="fas fa-crown me-2"></i>
+                    <span id="btnText">Join CryptoLux Casino</span>
+                    <i class="fas fa-spinner fa-spin d-none" id="loadingIcon"></i>
                 </button>
             </form>
             
@@ -426,34 +704,121 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         });
         
-        // Form validation
+        // Enhanced form validation with visual feedback
         document.getElementById('registerForm').addEventListener('submit', function(e) {
             const password = document.getElementById('password').value;
             const confirmPassword = document.getElementById('confirm_password').value;
             const terms = document.getElementById('terms').checked;
+            const registerBtn = document.getElementById('registerBtn');
+            const btnText = document.getElementById('btnText');
+            const loadingIcon = document.getElementById('loadingIcon');
+            
+            // Reset any previous error states
+            document.querySelectorAll('.form-control').forEach(input => {
+                input.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+            });
+            
+            let hasErrors = false;
             
             if (password !== confirmPassword) {
                 e.preventDefault();
-                alert('Passwords do not match');
-                return false;
+                document.getElementById('confirm_password').style.borderColor = '#dc3545';
+                showAlert('Passwords do not match', 'danger');
+                hasErrors = true;
             }
             
             if (!terms) {
                 e.preventDefault();
-                alert('Please agree to the Terms of Service');
-                return false;
+                document.getElementById('terms').style.outline = '2px solid #dc3545';
+                showAlert('Please agree to the Terms of Service', 'danger');
+                hasErrors = true;
             }
             
             if (password.length < 6) {
                 e.preventDefault();
-                alert('Password must be at least 6 characters');
-                return false;
+                document.getElementById('password').style.borderColor = '#dc3545';
+                showAlert('Password must be at least 6 characters', 'danger');
+                hasErrors = true;
+            }
+            
+            if (!hasErrors) {
+                // Show loading state
+                registerBtn.disabled = true;
+                btnText.textContent = 'Creating Account...';
+                loadingIcon.classList.remove('d-none');
             }
         });
         
-        // Auto-focus on first name field
+        // Real-time password matching
+        document.getElementById('confirm_password').addEventListener('input', function() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = this.value;
+            
+            if (confirmPassword.length > 0) {
+                if (password === confirmPassword) {
+                    this.style.borderColor = '#28a745';
+                } else {
+                    this.style.borderColor = '#dc3545';
+                }
+            }
+        });
+        
+        // Input focus effects
+        document.querySelectorAll('.form-control').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.classList.add('focused');
+            });
+            
+            input.addEventListener('blur', function() {
+                this.parentElement.classList.remove('focused');
+            });
+        });
+        
+        // Custom alert function
+        function showAlert(message, type) {
+            // Remove existing alerts
+            document.querySelectorAll('.alert').forEach(alert => {
+                if (!alert.querySelector('.fas')) {
+                    alert.remove();
+                }
+            });
+            
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type}`;
+            alertDiv.innerHTML = `<i class="fas fa-exclamation-triangle me-2"></i>${message}`;
+            
+            const form = document.getElementById('registerForm');
+            form.parentNode.insertBefore(alertDiv, form);
+            
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                alertDiv.remove();
+            }, 5000);
+        }
+        
+        // Auto-focus on first name field with slight delay for better UX
         document.addEventListener('DOMContentLoaded', function() {
-            document.querySelector('input[name="first_name"]').focus();
+            setTimeout(() => {
+                document.querySelector('input[name="first_name"]').focus();
+            }, 500);
+        });
+        
+        // Add typing effect for subtitle
+        document.addEventListener('DOMContentLoaded', function() {
+            const subtitle = document.querySelector('.subtitle');
+            const text = subtitle.textContent;
+            subtitle.textContent = '';
+            
+            let i = 0;
+            const typeWriter = () => {
+                if (i < text.length) {
+                    subtitle.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 50);
+                }
+            };
+            
+            setTimeout(typeWriter, 1000);
         });
     </script>
 </body>

@@ -436,9 +436,39 @@ $user = $auth->getCurrentUser();
             }
 
             performRoll(betAmount, target, condition) {
-                // Generate provably fair result
-                const result = Math.floor(Math.random() * 100) + 1;
-                const won = this.checkWin(result, target, condition);
+                // Get admin-controlled dice result from server
+                fetch('../api/get-dice-result.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        target: target,
+                        condition: condition
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        const result = data.result;
+                        const won = this.checkWin(result, target, condition);
+                        this.displayResult(result, won, betAmount);
+                    } else {
+                        // Fallback to client-side random
+                        const result = Math.floor(Math.random() * 100) + 1;
+                        const won = this.checkWin(result, target, condition);
+                        this.displayResult(result, won, betAmount);
+                    }
+                })
+                .catch(() => {
+                    // Fallback to client-side random
+                    const result = Math.floor(Math.random() * 100) + 1;
+                    const won = this.checkWin(result, target, condition);
+                    this.displayResult(result, won, betAmount);
+                });
+            }
+
+            displayResult(result, won, betAmount) {
                 
                 // Update display
                 const diceDisplay = document.getElementById('diceDisplay');

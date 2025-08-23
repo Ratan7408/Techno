@@ -125,6 +125,9 @@ $stats['total_won'] = $pdo->query("SELECT SUM(win_amount) FROM bets WHERE result
             <a href="games.php" class="nav-link active">
                 <i class="fas fa-gamepad"></i>Games
             </a>
+            <a href="game-control.php" class="nav-link">
+                <i class="fas fa-sliders-h"></i>Game Control
+            </a>
             <a href="transactions.php" class="nav-link">
                 <i class="fas fa-exchange-alt"></i>Transactions
             </a>

@@ -135,6 +135,10 @@ if (tableExists($pdo, 'bets') && tableExists($pdo, 'games')) {
                     <i class="fas fa-gamepad"></i>
                     <span>Games</span>
                 </a>
+                <a href="game-control.php" class="nav-link">
+                    <i class="fas fa-sliders-h"></i>
+                    <span>Game Control</span>
+                </a>
                 <a href="kyc.php" class="nav-link">
                     <i class="fas fa-id-card"></i>
                     <span>KYC Verification</span>

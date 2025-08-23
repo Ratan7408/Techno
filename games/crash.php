@@ -669,21 +669,37 @@ $user = $auth->getCurrentUser();
             }
 
             generateCrashPoint() {
-                // Skewed random: many low crashes, some medium, occasional high
-                // Mix of exponential-like distribution
-                const r = Math.random();
-                if (r < 0.60) {
-                    // 60% chance: 1.10x - 2.00x
-                    return 1.1 + Math.random() * 0.9;
-                } else if (r < 0.90) {
-                    // 30% chance: 2.00x - 5.00x
-                    return 2.0 + Math.random() * 3.0;
-                } else if (r < 0.985) {
-                    // 8.5% chance: 5.00x - 10.00x
-                    return 5.0 + Math.random() * 5.0;
-                }
-                // 1.5% chance: 10x - 50x
-                return 10.0 + Math.random() * 40.0;
+                // Get admin-controlled crash target from server
+                return fetch('../api/get-crash-target.php')
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success && data.target) {
+                            return data.target;
+                        } else {
+                            // Fallback to client-side random if server fails
+                            const r = Math.random();
+                            if (r < 0.60) {
+                                return 1.1 + Math.random() * 0.9;
+                            } else if (r < 0.90) {
+                                return 2.0 + Math.random() * 3.0;
+                            } else if (r < 0.985) {
+                                return 5.0 + Math.random() * 5.0;
+                            }
+                            return 10.0 + Math.random() * 40.0;
+                        }
+                    })
+                    .catch(() => {
+                        // Fallback to client-side random
+                        const r = Math.random();
+                        if (r < 0.60) {
+                            return 1.1 + Math.random() * 0.9;
+                        } else if (r < 0.90) {
+                            return 2.0 + Math.random() * 3.0;
+                        } else if (r < 0.985) {
+                            return 5.0 + Math.random() * 5.0;
+                        }
+                        return 10.0 + Math.random() * 40.0;
+                    });
             }
 
             updateDisplay() {

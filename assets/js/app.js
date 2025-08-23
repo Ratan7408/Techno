@@ -71,6 +71,9 @@ class CasinoApp {
 
         // Form validation
         this.setupFormValidation();
+        
+        // Game click handlers
+        this.setupGameClickHandlers();
     }
 
     initializeAnimations() {
@@ -128,6 +131,37 @@ class CasinoApp {
                 }
             });
         }
+    }
+    
+    setupGameClickHandlers() {
+        // Add click handlers to all game items
+        const gameItems = document.querySelectorAll('.game-item');
+        gameItems.forEach(gameItem => {
+            gameItem.addEventListener('click', (e) => {
+                // Don't trigger if clicking on the play button specifically
+                if (e.target.closest('.play-button')) {
+                    return;
+                }
+                
+                const gameType = gameItem.getAttribute('data-game');
+                if (gameType) {
+                    this.enterGame(gameType);
+                }
+            });
+        });
+        
+        // Add click handlers to play buttons
+        const playButtons = document.querySelectorAll('.play-button');
+        playButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.stopPropagation(); // Prevent triggering the game item click
+                const gameItem = button.closest('.game-item');
+                const gameType = gameItem.getAttribute('data-game');
+                if (gameType) {
+                    this.enterGame(gameType);
+                }
+            });
+        });
     }
 
     validateRegistrationForm(form) {
@@ -332,8 +366,15 @@ class CasinoApp {
 
     // Game-related methods
     enterGame(gameType) {
-        if (!this.currentUser) {
+        // Check if user is logged in by looking for session data
+        const isLoggedIn = document.querySelector('.user-menu') !== null;
+        
+        if (!isLoggedIn) {
             this.showNotification('Please log in to play games', 'warning');
+            // Redirect to login page
+            setTimeout(() => {
+                window.location.href = 'login.php';
+            }, 1500);
             return;
         }
 

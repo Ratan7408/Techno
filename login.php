@@ -9,7 +9,7 @@ require_once 'includes/auth.php';
 
 // Redirect if already logged in
 if ($auth->isLoggedIn()) {
-    header('Location: dashboard.php');
+    header('Location: index.php');
     exit;
 }
 
@@ -27,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $result = $auth->login($username, $password);
         
         if ($result['success']) {
-            header('Location: dashboard.php');
+            header('Location: index.php');
             exit;
         } else {
             $error = $result['message'];

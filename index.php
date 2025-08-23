@@ -217,6 +217,47 @@ $site_description = getSetting('site_description', SITE_DESCRIPTION);
             box-shadow: var(--shadow-glow);
         }
         
+        /* User Menu Styling */
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.5rem 1rem !important;
+            border-radius: 12px;
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+        
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000;
+            font-weight: bold;
+        }
+        
+        .user-info {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        
+        .username {
+            font-weight: 600;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        .user-balance {
+            color: var(--primary-gold);
+            font-weight: 500;
+            font-size: 0.8rem;
+        }
+        
         
         
                  .game-item {
@@ -255,6 +296,11 @@ $site_description = getSetting('site_description', SITE_DESCRIPTION);
             box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
             border-color: var(--primary-gold);
             background: linear-gradient(145deg, #2a2a4e, #26315e);
+            cursor: pointer;
+        }
+        
+        .game-item:active {
+            transform: translateY(-2px) scale(1.01);
         }
         
                  .game-image {
@@ -565,7 +611,7 @@ $site_description = getSetting('site_description', SITE_DESCRIPTION);
                                 </div>
                                 <div class="user-info">
                                     <span class="username"><?php echo htmlspecialchars($_SESSION['username']); ?></span>
-                                    <small class="user-status">Online</small>
+                                    <small class="user-balance"><?php echo number_format($_SESSION['balance'], 8); ?> BTC</small>
                                 </div>
                                 <i class="fas fa-chevron-down"></i>
                             </a>
@@ -620,11 +666,29 @@ $site_description = getSetting('site_description', SITE_DESCRIPTION);
 
         <!-- Games Section -->
         <section id="games" class="games-section py-5">
+            <?php if (isset($_SESSION['user_id'])): ?>
+                <div class="container">
+                    <div class="row">
+                        <div class="col-12 text-center mb-4">
+                            <div class="alert alert-success" role="alert">
+                                <i class="fas fa-check-circle me-2"></i>
+                                Welcome back, <?php echo htmlspecialchars($_SESSION['username']); ?>! You're logged in and ready to play.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <?php endif; ?>
             <div class="container">
                 <div class="row">
                     <div class="col-12 text-center mb-5">
                         <h2 class="section-title">Premium Casino Games</h2>
                         <p class="section-subtitle">Experience the most advanced gaming platform with exclusive titles and massive jackpots</p>
+                        <?php if (!isset($_SESSION['user_id'])): ?>
+                            <div class="alert alert-info mt-3" role="alert">
+                                <i class="fas fa-info-circle me-2"></i>
+                                <strong>Login Required:</strong> Please <a href="login.php" class="alert-link">login</a> or <a href="register.php" class="alert-link">register</a> to play these games.
+                            </div>
+                        <?php endif; ?>
                         <div class="mt-4">
                             <span class="badge bg-warning text-dark px-3 py-2 me-2">
                                 <i class="fas fa-star me-1"></i>Exclusive Games
@@ -971,6 +1035,137 @@ $site_description = getSetting('site_description', SITE_DESCRIPTION);
                                     <span class="stat">
                                         <i class="fas fa-trophy"></i>
                                         <span class="max-win">100x</span>
+                                    </span>
+                                </div>
+                                <button class="play-button">
+                                    <i class="fas fa-play me-2"></i>PLAY NOW
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                                         <!-- ActionMoney EGT -->
+                     <div class="col-lg-2 col-md-3 col-sm-6">
+                        <div class="game-item" data-game="actionmoney">
+                            <div class="game-badge hot-badge">NEW</div>
+                            <div class="game-image">
+                                <i class="fas fa-slot-machine"></i>
+                            </div>
+                            <div class="game-info">
+                                <h4>ActionMoney EGT</h4>
+                                <p>Premium EGT slots</p>
+                                <div class="game-stats">
+                                    <span class="stat">
+                                        <i class="fas fa-users"></i>
+                                        <span class="player-count">1,567</span>
+                                    </span>
+                                    <span class="stat">
+                                        <i class="fas fa-trophy"></i>
+                                        <span class="max-win">5000x</span>
+                                    </span>
+                                </div>
+                                <button class="play-button">
+                                    <i class="fas fa-play me-2"></i>PLAY NOW
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                                         <!-- Admiral Nelson -->
+                     <div class="col-lg-2 col-md-3 col-sm-6">
+                        <div class="game-item" data-game="admiral">
+                            <div class="game-image">
+                                <i class="fas fa-anchor"></i>
+                            </div>
+                            <div class="game-info">
+                                <h4>Admiral Nelson</h4>
+                                <p>Naval adventure slots</p>
+                                <div class="game-stats">
+                                    <span class="stat">
+                                        <i class="fas fa-users"></i>
+                                        <span class="player-count">892</span>
+                                    </span>
+                                    <span class="stat">
+                                        <i class="fas fa-trophy"></i>
+                                        <span class="max-win">2500x</span>
+                                    </span>
+                                </div>
+                                <button class="play-button">
+                                    <i class="fas fa-play me-2"></i>PLAY NOW
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                                         <!-- Africa -->
+                     <div class="col-lg-2 col-md-3 col-sm-6">
+                        <div class="game-item" data-game="africa">
+                            <div class="game-image">
+                                <i class="fas fa-globe-africa"></i>
+                            </div>
+                            <div class="game-info">
+                                <h4>Africa</h4>
+                                <p>Safari adventure slots</p>
+                                <div class="game-stats">
+                                    <span class="stat">
+                                        <i class="fas fa-users"></i>
+                                        <span class="player-count">756</span>
+                                    </span>
+                                    <span class="stat">
+                                        <i class="fas fa-trophy"></i>
+                                        <span class="max-win">3000x</span>
+                                    </span>
+                                </div>
+                                <button class="play-button">
+                                    <i class="fas fa-play me-2"></i>PLAY NOW
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                                         <!-- Africa Run -->
+                     <div class="col-lg-2 col-md-3 col-sm-6">
+                        <div class="game-item" data-game="africarun">
+                            <div class="game-image">
+                                <i class="fas fa-running"></i>
+                            </div>
+                            <div class="game-info">
+                                <h4>Africa Run</h4>
+                                <p>Wild running adventure</p>
+                                <div class="game-stats">
+                                    <span class="stat">
+                                        <i class="fas fa-users"></i>
+                                        <span class="player-count">634</span>
+                                    </span>
+                                    <span class="stat">
+                                        <i class="fas fa-trophy"></i>
+                                        <span class="max-win">2000x</span>
+                                    </span>
+                                </div>
+                                <button class="play-button">
+                                    <i class="fas fa-play me-2"></i>PLAY NOW
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                                         <!-- Age of Egypt -->
+                     <div class="col-lg-2 col-md-3 col-sm-6">
+                        <div class="game-item" data-game="ageofegypt">
+                            <div class="game-image">
+                                <i class="fas fa-landmark"></i>
+                            </div>
+                            <div class="game-info">
+                                <h4>Age of Egypt</h4>
+                                <p>Ancient Egyptian slots</p>
+                                <div class="game-stats">
+                                    <span class="stat">
+                                        <i class="fas fa-users"></i>
+                                        <span class="player-count">1,123</span>
+                                    </span>
+                                    <span class="stat">
+                                        <i class="fas fa-trophy"></i>
+                                        <span class="max-win">4000x</span>
                                     </span>
                                 </div>
                                 <button class="play-button">

@@ -9,7 +9,7 @@ require_once 'includes/auth.php';
 
 // Redirect if already logged in
 if ($auth->isLoggedIn()) {
-    header('Location: dashboard.php');
+    header('Location: index.php');
     exit;
 }
 
